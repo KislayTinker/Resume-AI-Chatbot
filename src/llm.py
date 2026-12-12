@@ -6,21 +6,16 @@ from langchain_groq import ChatGroq
 load_dotenv()
 
 def get_llm():
-    """
-    Returns a configured Groq LLM instance.
-    """
     api_key = os.getenv("GROQ_API_KEY")
-
     if not api_key:
-        raise ValueError("GROQ_API_KEY not found. Check your .env file.")
+        raise ValueError("GROQ_API_KEY not found. Check your .env file or Streamlit secrets.")
 
-    llm = ChatGroq(
+    return ChatGroq(
         api_key=api_key,
-        model="llama-3.3-70b-versatile",  # strong, free, general-purpose model
-        temperature=0.3  # low temperature = more focused/factual, less "creative"
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+        temperature=0.3,
+        max_retries=3,
     )
-
-    return llm
 
 
 # Quick test

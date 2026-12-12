@@ -4,7 +4,7 @@ import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
 
-from data_loader import load_resume
+from data_loader import load_all_documents
 from chunker import chunk_documents
 from vector_store import create_vector_store, PERSIST_DIRECTORY
 from rag_chain import build_rag_chain
@@ -22,7 +22,7 @@ def initialize_vector_store():
     Skips rebuilding if it's already been created (e.g., local dev after first run).
     """
     if not os.path.exists(PERSIST_DIRECTORY):
-        docs = load_resume("data/resume.pdf")
+        docs = load_all_documents("data")
         chunks = chunk_documents(docs)
         create_vector_store(chunks)
 
